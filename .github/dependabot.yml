@@ -1,0 +1,15 @@
+# Keep the actions used by this repository, and the dependencies it installs,
+# on versions that get security fixes. Grouped so a weekly bump is one PR, not
+# one PR per package.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns: ["*"]
